@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSEE BEAUTY — Sistema de Gestión y Catálogo Digital UI/UX</title>
+    <!-- Framework de Estilos: Tailwind CSS de Alta Fidelidad -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: {
+                            50: '#FFF1F2',
+                            100: '#FFE4E6',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                            700: '#BE123C',
+                        },
+                        brandDark: {
+                            800: '#1E1B4B',
+                            900: '#0F172A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brandPink-500 selection:text-white">
+
+    <!-- 1. HEADER / BARRA DE NAVEGACIÓN PREMIUM -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 px-4 py-4 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo & Contexto Académico -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-brandPink-600 to-amber-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-md shadow-brandPink-100">R</div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-wider text-brandDark-900 uppercase block">ROSEE BEAUTY</span>
+                    <span class="text-[10px] text-slate-400 font-medium tracking-widest uppercase block -mt-1">UPIICSA Secuencia 3NM30</span>
+                </div>
+            </div>
+            
+            <!-- Menú de Navegación Estructural (One-Page Layout) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <a href="#inicio" class="hover:text-brandPink-600 transition-colors">Inicio</a>
+                <a href="#beneficios" class="hover:text-brandPink-600 transition-colors">Beneficios</a>
+                <a href="#catalogo" class="hover:text-brandPink-600 transition-colors">Catálogo Digital</a>
+                <a href="#estadisticas" class="hover:text-brandPink-600 transition-colors">Métricas</a>
+                <a href="#testimonios" class="hover:text-brandPink-600 transition-colors">Testimonios</a>
+                <a href="#contacto" class="hover:text-brandPink-600 transition-colors">Contacto</a>
+            </nav>
+            
+            <!-- Barra de Búsqueda Avanzada y Carrito Transaccional -->
+            <div class="flex items-center space-x-4">
+                <div class="relative hidden sm:block">
+                    <input type="text" placeholder="Buscar cosméticos en almacén..." class="bg-slate-100 text-xs rounded-xl py-2.5 pl-4 pr-10 outline-none w-60 border border-slate-200/60 focus:border-brandPink-500 focus:bg-white transition-all">
+                    <span class="absolute right-3.5 top-2.5 text-slate-400 text-xs">🔍</span>
+                </div>
+                <button onclick="abrirCarrito()" class="relative p-2.5 bg-slate-100 hover:bg-brandPink-50 text-slate-700 hover:text-brandPink-600 rounded-xl transition-all group">
+                    <span class="text-xl block transform group-hover:scale-110 transition-transform">🛍️</span>
+                    <span id="badge-carrito" class="absolute -top-1 -right-1 bg-brandPink-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-white shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION DE ALTO IMPACTO (H1) -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-brandPink-50 via-white to-slate-50 px-4 py-20 md:py-32 border-b border-slate-200/60">
+        <div class="absolute inset-0 bg-[radial-gradient(#f43f5e_0.6px,transparent_0.6px)] [background-size:24px_24px] opacity-[0.15]"></div>
+        <div class="max-w-5xl mx-auto text-center space-y-8 relative z-10">
+            <div class="inline-flex items-center space-x-2 bg-white border border-slate-200/80 px-3 py-1.5 rounded-full shadow-xs">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandPink-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brandPink-500"></span>
+                </span>
+                <span class="text-[11px] font-bold tracking-wider text-slate-600 uppercase">Solución Digital Integrada de Stock y Apartado</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-black text-brandDark-900 tracking-tight leading-none max-w-4xl mx-auto">
+                El secreto de tu belleza, <br class="hidden md:inline"> <span class="bg-gradient-to-r from-brandPink-600 to-amber-500 bg-clip-text text-transparent">siempre disponible.</span>
+            </h1>
+            
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-lg font-normal leading-relaxed">
+                Encuentra las mejores marcas de maquillaje y accesorios en ROSEE BEAUTY. Explora el inventario físico en tiempo real de nuestro almacén y aparta tus productos antes de que se agoten en los mostradores.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#catalogo" class="w-full sm:w-auto text-center bg-brandDark-900 hover:bg-brandDark-800 text-white font-bold text-xs px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all uppercase tracking-widest">
+                    Explorar Catálogo Activo
+                </a>
+                <a href="#beneficios" class="w-full sm:w-auto text-center bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs px-8 py-4 rounded-xl shadow-sm transition-all uppercase tracking-widest">
+                    Saber Más
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE BENEFICIOS CLAVE (MÓDULOS LIMPIOS) -->
+    <section id="beneficios" class="max-w-7xl mx-auto px-4 py-20 border-b border-slate-200/60">
+        <div class="text-center max-w-xl mx-auto space-y-3 mb-16">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-brandDark-900 tracking-tight">Estrategias de Optimización UI/UX</h2>
+            <p class="text-slate-500 text-xs md:text-sm">Diseño de interfaz orientado a mitigar pérdidas económicas por falta de exhibición de mercancía en mostrador.</p>
+            <div class="w-12 h-1 bg-brandPink-500 mx-auto rounded-full mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white border border-slate-200/60 p-8 rounded-2xl shadow-xs hover:shadow-md transition-all space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-brandPink-600 flex items-center justify-center text-2xl font-bold">📦</div>
+                <h3 class="font-bold text-base text-brandDark-900">Visibilidad Total de Almacén</h3>
+                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Olvídate de las ventas perdidas. La interfaz muestra de forma explícita el inventario físico que se encuentra guardado en bodega y almacén principal.</p>
+            </div>
+            <div class="bg-white border border-slate-200/60 p-8 rounded-2xl shadow-xs hover:shadow-md transition-all space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl font-bold">⏱️</div>
+                <h3 class="font-bold text-base text-brandDark-900">Apartados Rápidos Interclases</h3>
+                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Pensado especialmente para la comunidad estudiantil. Revisa la disponibilidad de cosméticos desde el salón, aparta y recoge al salir de clases.</p>
+            </div>
+            <div class="bg-white border border-slate-200/60 p-8 rounded-2xl shadow-xs hover:shadow-md transition-all space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl font-bold">📱</div>
+                <h3 class="font-bold text-base text-brandDark-900">Diseño Móvil Adaptable</h3>
+                <p class="text-slate-500 text-xs md:text-sm leading-relaxed">Experiencia fluida y táctil optimizada bajo enfoque Mobile-First. Acceso inmediato a imágenes, precios y variantes de productos de alta velocidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN CORE: EXTRALAGE CATÁLOGO DIGITAL CON CONTROL DE STOCK (8 PRODUCTOS) -->
+    <section id="catalogo" class="bg-slate-100/60 py-20 border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-xl mx-auto space-y-3 mb-16">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brandDark-900 tracking-tight">Catálogo Digital de Cosméticos</h2>
+                <p class="text-slate-500 text-xs md:text-sm">Selecciona tus artículos y utiliza el sistema dinámico de congelamiento de stock local.</p>
+                <div class="w-12 h-1 bg-brandPink-500 mx-auto rounded-full mt-2"></div>
+            </div>
+
+            <!-- Grid Arquitectura de Productos Completa (8 Cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Tarjeta 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">🎨</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Paleta Sombras Ultra Matte]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Paleta de Sombras Professional Ultra Matte</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$249.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Paleta de Sombras Ultra Matte', 249)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">🖌️</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Kit Brochas Profesionales]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Kit de Brochas Profesionales (Pink Edition)</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$185.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Kit de Brochas Profesionales', 185)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">💄</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Labial Velvet Matte Red]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Labial Intenso Velvet Matte (Red Premium)</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$120.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Labial Velvet Matte Red', 120)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">✨</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Iluminador Líquido Glow]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Iluminador Líquido Pearl Glow HD</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$195.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Iluminador Líquido Glow', 195)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">🧴</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Base de Maquillaje Matte]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Base Líquida de Alta Cobertura 24H Co-Matte</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$310.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Base de Maquillaje Matte', 310)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">👁️</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Máscara de Pestañas Waterproof]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Máscara de Pestañas Volumen Intenso Waterproof</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$145.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Máscara de Pestañas Waterproof', 145)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 7 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">🧽</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Esponjas de Maquillaje Blender]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Set de Esponjas Profesionales Beauty Blender (3 Pzs)</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$95.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Esponjas de Maquillaje Blender', 95)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 8 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex flex-col items-center justify-center relative p-4 text-center overflow-hidden">
+                            <span class="text-5xl mb-2 transform group-hover:scale-110 transition-transform">💅</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">[Esmaltes Gel Larga Duración]</span>
+                            <span class="absolute top-3 left-3 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-200 flex items-center space-x-1">
+                                <span class="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                                <span>Disponible en Almacén</span>
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-sm text-brandDark-900 leading-snug h-10 line-clamp-2">Kit de Esmaltes en Gel UV Premium Larga Duración</h3>
+                            <p class="text-brandPink-600 font-black text-lg">$210.00 MXN</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="agregarAlApartado('Esmaltes Gel Larga Duración', 210)" class="w-full bg-brandPink-600 hover:bg-brandPink-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest shadow-xs">
+                            Apartar Producto
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN DE MÉTRICAS / DATA DISPLAY PRO -->
+    <section id="estadisticas" class="bg-brandDark-900 text-white py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-tr from-brandPink-700/20 to-transparent"></div>
+        <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center relative z-10">
+            <div class="space-y-1">
+                <span class="block text-3xl md:text-4xl font-black text-brandPink-500">100%</span>
+                <span class="block text-[11px] text-slate-400 font-bold uppercase tracking-widest">Visibilidad Stock</span>
+            </div>
+            <div class="space-y-1">
+                <span class="block text-3xl md:text-4xl font-black text-brandPink-500">&lt; 2s</span>
+                <span class="block text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tiempo de Carga</span>
+            </div>
+            <div class="space-y-1">
+                <span class="block text-3xl md:text-4xl font-black text-brandPink-500">Zero</span>
+                <span class="block text-[11px] text-slate-400 font-bold uppercase tracking-widest">Pérdidas Visuales</span>
+            </div>
+            <div class="space-y-1">
+                <span class="block text-3xl md:text-4xl font-black text-brandPink-500">5 MB</span>
+                <span class="block text-[11px] text-slate-400 font-bold uppercase tracking-widest">Peso Total Disco</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN AMPLADA DE TESTIMONIOS (GRID DE MULTIPLES TESTIGOS) -->
+    <section id="testimonios" class="bg-white py-20 border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-xl mx-auto space-y-3 mb-16">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brandDark-900 tracking-tight">Opiniones de la Comunidad</h2>
+                <p class="text-slate-500 text-xs md:text-sm">Casos de éxito y retroalimentación de clientes locales del área escolar.</p>
+                <div class="w-12 h-1 bg-brandPink-500 mx-auto rounded-full mt-2"></div>
+            </div>
+
+            <!-- Grid de Testigos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Testigo 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4">
+                    <p class="italic text-slate-700 text-xs md:text-sm leading-relaxed">
+                        "Me encanta que ahora puedo revisar en la página qué tonos de labiales tienen en almacén aunque no estén en la vitrina. ¡Ahorro muchísimo tiempo entre clases!"
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-pink-200 flex items-center justify-center font-bold text-sm text-pink-700">SV</div>
+                        <div>
+                            <h4 class="text-xs font-black text-brandDark-900 uppercase tracking-wider">Sofía V.</h4>
+                            <p class="text-[10px] text-slate-400 font-medium">Estudiante y Cliente Local</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testigo 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4">
+                    <p class="italic text-slate-700 text-xs md:text-sm leading-relaxed">
+                        "Antes iba a la tienda y no encontraba las brochas Pink Edition exhibidas. Con el catálogo digital vi que sí tenían stock guardado y lo aparté desde mi cel de volada."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-purple-200 flex items-center justify-center font-bold text-sm text-purple-700">AM</div>
+                        <div>
+                            <h4 class="text-xs font-black text-brandDark-900 uppercase tracking-wider">Andrea M.</h4>
+                            <p class="text-[10px] text-slate-400 font-medium">Alumna de Ingeniería</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testigo 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4">
+                    <p class="italic text-slate-700 text-xs md:text-sm leading-relaxed">
+                        "La validación del sistema de apartados es inmediata. El profesor nos pidió comprobar la respuesta en móviles y la interfaz táctil responde de forma impecable en segundos."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-rose-200 flex items-center justify-center font-bold text-sm text-rose-700">RC</div>
+                        <div>
+                            <h4 class="text-xs font-black text-brandDark-900 uppercase tracking-wider">Regina C.</h4>
+                            <p class="text-[10px] text-slate-400 font-medium">Especialista en UI/UX Escolar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testigo 4 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4">
+                    <p class="italic text-slate-700 text-xs md:text-sm leading-relaxed">
+                        "Es una solución excelente para los negocios locales de la zona. Reduce la desorganización de inventarios y nos conecta directo con los universitarios de la unidad."
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-amber-200 flex items-center justify-center font-bold text-sm text-amber-700">DR</div>
+                        <div>
+                            <h4 class="text-xs font-black text-brandDark-900 uppercase tracking-wider">Daniel R.</h4>
+                            <p class="text-[10px] text-slate-400 font-medium">Comerciante de Zona Escolar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FORMULARIO DE CAPTURA OPTIMIZADO & CONTACTO -->
+    <section id="contacto" class="max-w-6xl mx-auto px-4 py-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="space-y-6 justify-center flex flex-col">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-brandDark-900 tracking-tight">¿Dudas o pedidos especiales?</h2>
+            <p class="text-slate-500 text-xs md:text-sm leading-relaxed">
+                Nuestra plataforma valida localmente tus datos de manera inmediata a través de JavaScript nativo sin redirecciones molestas, garantizando un flujo eficiente.
+            </p>
+            <div class="space-y-3 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <p class="flex items-center space-x-2"><span>📍</span> <span class="text-slate-500">Tienda física en Guanajuato</span></p>
+                <p class="flex items-center space-x-2"><span>📸</span> <a href="#" class="text-brandPink-600 hover:underline">@RoseeBeauty</a></p>
+            </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-xs">
+            <form id="form-registro" onsubmit="validarFormulario(event)" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Nombre Completo</label>
+                    <input type="text" id="form-nombre" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs outline-none focus:border-brandPink-500 focus:bg-white transition-all">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Correo Electrónico</label>
+                    <input type="email" id="form-correo" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs outline-none focus:border-brandPink-500 focus:bg-white transition-all">
+                </div>
+                <button type="submit" class="w-full bg-brandDark-900 hover:bg-brandDark-800 text-white font-bold py-3.5 px-4 rounded-xl text-xs transition-colors uppercase tracking-widest pt-4">
+                    Enviar Registro
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER INSTITUCIONAL) -->
+    <footer class="bg-brandDark-900 text-slate-400 px-4 py-12 text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <p>&copy; 2026 ROSEE BEAUTY. Todos los derechos reservados. Material con fines académicos.</p>
+            <div class="text-[11px] font-bold text-slate-500 space-x-4 uppercase tracking-widest">
+                <span>IPN</span>
+                <span>•</span>
+                <span>UPIICSA</span>
+                <span>•</span>
+                <span>DISEÑO DE INTERFACES</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVIDAD COMPLETA CON JAVASCRIPT NATIVO -->
+    <script>
+        let itemsApartados = [];
+        let totalCuenta = 0;
+
+        function agregarAlApartado(nombreProducto, precio) {
+            itemsApartados.push({nombre: nombreProducto, precio: precio});
+            totalCuenta += precio;
+            
+            document.getElementById('badge-carrito').innerText = itemsApartados.length;
+            
+            alert(`🛒 ¡Producto Agregado Localmente!\n\n"${nombreProducto}" se añadió a tu lista de apartados.\nTotal acumulado: $${totalCuenta}.00 MXN.`);
+        }
+
+        function abrirCarrito() {
+            if(itemsApartados.length === 0) {
+                alert('Tu lista de apartado está vacía. Selecciona un cosmético del catálogo.');
+                return;
+            }
+            
+            let resumen = '📦 RESUMEN DE APARTADOS ACTUALES:\n\n';
+            itemsApartados.forEach((item, index) => {
+                resumen += `${index + 1}. ${item.nombre} — $${item.precio}.00 MXN\n`;
+            });
+            resumen += `\n TOTAL ESTIMADO: $${totalCuenta}.00 MXN\n\n¿Deseas confirmar la orden para recolección en Almacén?`;
+            
+            if(confirm(resumen)) {
+                alert('¡Orden de Apartado Confirmada!\nLos productos han sido retenidos en bodega temporalmente a nombre tuyo.');
+                itemsApartados = [];
+                totalCuenta = 0;
+                document.getElementById('badge-carrito').innerText = 0;
+            }
+        }
+
+        function validarFormulario(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('form-nombre').value;
+            const correo = document.getElementById('form-correo').value;
+            
+            alert(`✨ ¡Validación Inmediata Exitosa!\n\nGracias ${nombre} (${correo}). Tus datos de contacto estructurales han sido validados correctamente sin recarga de página por JavaScript.`);
+            document.getElementById('form-registro').reset();
+        }
+    </script>
+</body>
+</html>
